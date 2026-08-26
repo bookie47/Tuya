@@ -12,8 +12,8 @@ console.log('-----------------');
 // ตั้งค่าเชื่อมต่อ Tuya Cloud (อ่านค่าจริงจากไฟล์ .env ที่ไม่ถูก commit ขึ้น git)
 const tuya = new TuyaContext({
   baseUrl: process.env.TUYA_BASE_URL,
-  clientId: process.env.TUYA_CLIENT_ID,
-  clientSecret: process.env.TUYA_CLIENT_SECRET,
+  accessKey: process.env.TUYA_CLIENT_ID,    // บางเวอร์ชันใช้ accessKey แทน clientId
+  secretKey: process.env.TUYA_CLIENT_SECRET // บางเวอร์ชันใช้ secretKey แทน clientSecret
 });
 
 const DEVICE_ID = process.env.TUYA_DEVICE_ID;
