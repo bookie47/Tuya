@@ -47,7 +47,7 @@ async function checkDeviceStatus() {
           turnOffTimer = setTimeout(async () => {
             console.log('⏰ ครบ 30 นาที สั่งปิดไฟผ่าน Cloud!');
             await turnOffDevice();
-          }, 30 * 60 * 1000); // 30 นาที
+          }, 10 * 1000); // 30 นาที
 
         // ถ้าสถานะเปลี่ยนเป็น "ปิด"
         } else if (isOpen === false && lastState !== false) {
