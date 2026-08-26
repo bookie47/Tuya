@@ -1,6 +1,17 @@
 require('dotenv').config();
 const { TuyaContext } = require('@tuya/tuya-connector-nodejs');
 
+require('dotenv').config();
+const { TuyaContext } = require('@tuya/tuya-connector-nodejs');
+
+// พิมพ์ค่าดูใน Log ว่าอันไหนเป็น undefined
+console.log('--- DEBUG ENV ---');
+console.log('BASE_URL:', process.env.TUYA_BASE_URL);
+console.log('CLIENT_ID:', process.env.TUYA_CLIENT_ID);
+console.log('CLIENT_SECRET:', process.env.TUYA_CLIENT_SECRET ? 'Loaded (Hidden)' : 'MISSING!');
+console.log('DEVICE_ID:', process.env.TUYA_DEVICE_ID);
+console.log('-----------------');
+
 // ตั้งค่าเชื่อมต่อ Tuya Cloud (อ่านค่าจริงจากไฟล์ .env ที่ไม่ถูก commit ขึ้น git)
 const tuya = new TuyaContext({
   baseUrl: process.env.TUYA_BASE_URL,
