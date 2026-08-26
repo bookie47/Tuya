@@ -49,16 +49,16 @@ async function checkDeviceStatus() {
 
         // ถ้าสถานะเปลี่ยนเป็น "เปิด"
         if (isOpen === true && lastState !== true) {
-          console.log("💡 ไฟถูกเปิดผ่าน Cloud! เริ่มนับถอยหลัง 30 นาที...");
+          console.log("💡 ไฟถูกเปิดผ่าน Cloud! เริ่มนับถอยหลัง 1 ชั่วโมง...");
           if (turnOffTimer) clearTimeout(turnOffTimer);
 
           turnOffTimer = setTimeout(
             async () => {
-              console.log("⏰ ครบ 30 นาที สั่งปิดไฟผ่าน Cloud!");
+              console.log("⏰ ครบ 1 ชั่วโมง สั่งปิดไฟผ่าน Cloud!");
               await turnOffDevice();
             },
             60 * 60 * 1000,
-          ); // 30 นาที
+          ); // 1 ชั่วโมง
 
           // ถ้าสถานะเปลี่ยนเป็น "ปิด"
         } else if (isOpen === false && lastState !== false) {
@@ -102,9 +102,12 @@ async function turnOffDevice() {
 console.log("🚀 เริ่มต้นระบบ Tuya Cloud Background Worker...");
 setInterval(checkDeviceStatus, 3000);
 
-// สร้างหน้าเว็บจำลองเพื่อให้ Render มองเห็นว่า Web Service รันอยู่จริง
+// สร้างหน้าเว็บจำลองเพื่อให้ Render มองเห็นว่า Web Service รันอยู่จริง พร้อมระบบบันทึกเวลาโดน Ping
 app.get("/", (req, res) => {
-  res.send("Tuya Bot is running perfectly!");
+  const currentTime = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
+  console.log(`🏓 มีการ Ping เข้ามาที่เว็บเมื่อเวลา: ${currentTime}`);
+
+  res.send(`Tuya Bot is running perfectly! Last pinged at: ${currentTime}`);
 });
 
 app.listen(PORT, "0.0.0.0", () => {
