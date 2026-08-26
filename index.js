@@ -1,9 +1,6 @@
 require('dotenv').config();
 const { TuyaContext } = require('@tuya/tuya-connector-nodejs');
 
-require('dotenv').config();
-const { TuyaContext } = require('@tuya/tuya-connector-nodejs');
-
 // พิมพ์ค่าดูใน Log ว่าอันไหนเป็น undefined
 console.log('--- DEBUG ENV ---');
 console.log('BASE_URL:', process.env.TUYA_BASE_URL);
