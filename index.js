@@ -1,4 +1,8 @@
 require('dotenv').config();
+const express = require('express');
+const app = express();
+const PORT = process.env.PORT || 3000;
+
 const { TuyaContext } = require('@tuya/tuya-connector-nodejs');
 
 // พิมพ์ค่าดูใน Log ว่าอันไหนเป็น undefined
@@ -86,3 +90,12 @@ async function turnOffDevice() {
 // วนลูปเช็คสถานะทุกๆ 3 วินาที
 console.log('🚀 เริ่มต้นระบบ Tuya Cloud Background Worker...');
 setInterval(checkDeviceStatus, 3000);
+
+// สร้างหน้าเว็บจำลองเพื่อให้ Render มองเห็นว่า Web Service รันอยู่จริง
+app.get('/', (req, res) => {
+  res.send('Tuya Bot is running perfectly!');
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🌐 Web Server is running on port ${PORT}`);
+});
